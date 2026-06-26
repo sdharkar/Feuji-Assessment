@@ -1,0 +1,22 @@
+# Local AI profile – uses Ollama instead of OpenAI
+# Activate with: --spring.profiles.active=local-ai
+spring:
+  ai:
+    openai:
+      api-key: dummy-not-used
+      base-url: http://ollama:11434/v1
+      chat:
+        options:
+          model: mistral
+
+    ollama:
+      base-url: ${OLLAMA_BASE_URL:http://ollama:11434}
+      chat:
+        options:
+          model: mistral
+          temperature: 0.2
+          num-predict: 1500
+
+logging:
+  level:
+    org.springframework.ai: DEBUG
